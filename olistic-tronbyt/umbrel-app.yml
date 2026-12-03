@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: olistic-tronbyt
+category: automation
+name: Tronbyt
+version: "2.6.1"
+tagline: Run your Tidbyt without the Tidbyt cloud
+icon: https://raw.githubusercontent.com/tronbyt/server/main/web/static/favicon.ico
+description: >-
+  Tronbyt serves apps to a Tidbyt flashed with Tronbyt firmware, entirely on your network.
+  It also generates the firmware for each device.
+developer: Tronbyt
+website: https://github.com/tronbyt/server
+dependencies: []
+repo: https://github.com/tronbyt/server
+support: https://github.com/tronbyt/server/issues
+port: 8000
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  Full release notes can be found at https://github.com/tronbyt/server/releases/tag/v2.6.1
+submitter: olistic
+submission: https://github.com/olistic/umbrel-apps

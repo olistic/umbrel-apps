@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: olistic-tronbyt_web_1
+      APP_PORT: 8000
+      # Tronbyt has its own login, and the Tidbyt can't get past Umbrel's.
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    image: ghcr.io/tronbyt/server:2.6.1@sha256:279af92ffaece6f2e7259fbfd8bd82487dc1135ba705727a2f8f27c2fa2a67b1
+    restart: on-failure
+    init: true
+    volumes:
+      # The image has no time zone data, so it reads the host's.
+      - /etc/localtime:/etc/localtime:ro
+      - ${APP_DATA_DIR}/data:/app/data
+    environment:
+      - PUID=1000
+      - PGID=1000
+      # The first account still gets created with registration off; this keeps anyone else on the network from signing up.
+      - ENABLE_USER_REGISTRATION=false
