@@ -5,6 +5,7 @@ A community app store for umbrelOS, with apps that aren't in the official store.
 | App | What it is |
 |---|---|
 | [Tronbyt](olistic-tronbyt) | Serves apps to a Tidbyt without the Tidbyt cloud |
+| [Speedtest Tracker](olistic-speedtest-tracker) | Tracks the internet connection's speed over time |
 
 ## Use it
 

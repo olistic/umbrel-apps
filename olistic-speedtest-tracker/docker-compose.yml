@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: olistic-speedtest-tracker_web_1
+      APP_PORT: 80
+
+  web:
+    image: lscr.io/linuxserver/speedtest-tracker:v1.15.3-ls186@sha256:1ff9474d33d9a97c48888b4141a0b106b0738b8a0d0b19831ed387b997aa1586
+    restart: on-failure
+    volumes:
+      - ${APP_DATA_DIR}/data:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - APP_KEY=${APP_SPEEDTEST_TRACKER_APP_KEY}
+      - DB_CONNECTION=sqlite
+      # Umbrel shows this as the app's password; the email is the manifest's defaultUsername.
+      - ADMIN_PASSWORD=${APP_PASSWORD}
+      # Hourly, skipping 4:00 while the eero updates. The schedule runs in DISPLAY_TIMEZONE; APP_TIMEZONE stays UTC.
+      - SPEEDTEST_SCHEDULE=17 0-3,5-23 * * *
+      - DISPLAY_TIMEZONE=America/Montevideo
