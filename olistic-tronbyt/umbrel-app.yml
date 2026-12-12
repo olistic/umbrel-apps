@@ -2,7 +2,7 @@ manifestVersion: 1
 id: olistic-tronbyt
 category: automation
 name: Tronbyt
-version: "2.6.1"
+version: "2.7.0"
 tagline: Run your Tidbyt without the Tidbyt cloud
 icon: https://raw.githubusercontent.com/tronbyt/server/main/web/static/favicon.ico
 description: >-
@@ -19,6 +19,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Full release notes can be found at https://github.com/tronbyt/server/releases/tag/v2.6.1
+  Full release notes can be found at https://github.com/tronbyt/server/releases/tag/v2.7.0
 submitter: olistic
 submission: https://github.com/olistic/umbrel-apps
